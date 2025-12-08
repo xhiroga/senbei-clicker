@@ -1,18 +1,46 @@
+import type { UpgradeId, UpgradeLevels } from '../game/upgrades';
+
+export type GameSnapshot = {
+  count: number;
+  perClick: number;
+  perSecond: number;
+  upgrades: UpgradeLevels;
+};
+
 export type InitResponse = {
   type: 'init';
   postId: string;
-  count: number;
   username: string;
+  state: GameSnapshot;
 };
 
-export type IncrementResponse = {
-  type: 'increment';
-  postId: string;
-  count: number;
+export type ClickRequest = {
+  clicks?: number;
 };
 
-export type DecrementResponse = {
-  type: 'decrement';
+export type ClickResponse = {
+  type: 'click';
   postId: string;
-  count: number;
+  state: GameSnapshot;
+};
+
+export type UpgradeRequest = {
+  upgradeId: UpgradeId;
+};
+
+export type UpgradeResponse = {
+  type: 'upgrade';
+  postId: string;
+  state: GameSnapshot;
+};
+
+export type SyncResponse = {
+  type: 'sync';
+  postId: string;
+  state: GameSnapshot;
+};
+
+export type ApiError = {
+  status: 'error';
+  message: string;
 };
